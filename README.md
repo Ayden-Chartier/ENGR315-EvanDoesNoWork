@@ -75,8 +75,8 @@ For the main numbers, the chi square test gave χ² = 63.6 (df = 69) and p = 0.6
 - [x] Create GitHub repo and add both of us
 - [x] Clean the data
 - [x] Run Q1
-- [ ] Run Q2 and Q3
-- [ ] Save final figures
+- [x] Run Q2 and Q3
+- [x] Save final figures
 - [ ] Write results and conclusions for Q2 and Q3
 - [ ] Report and presentation
 

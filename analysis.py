@@ -81,9 +81,7 @@ def q2_sum_distribution(era):
     mu_th = 5 * 35.5
     sd_th = np.sqrt(5 * (70**2 - 1) / 12 * (70 - 5) / (70 - 1))
     print(f"Q2 data: mean={s.mean():.1f}, sd={s.std(ddof=1):.1f} | theory: {mu_th}, {sd_th:.1f}")
-    print(f"Q2 skew={stats.skew(s):.2f}, excess kurtosis={stats.kurtosis(s):.2f}")
-    print("Q2 Shapiro-Wilk:", stats.shapiro(s))
-    print("Q2 KS vs theory:", stats.kstest(s, stats.norm(mu_th, sd_th).cdf))
+
 
     # fit a Gaussian curve to the histogram
     dens, edges = np.histogram(s, bins=30, density=True)
@@ -93,7 +91,7 @@ def q2_sum_distribution(era):
     perr = np.sqrt(np.diag(pcov))
     resid = dens - gauss(centers, *popt)
     r2 = 1 - (resid**2).sum() / ((dens - dens.mean()) ** 2).sum()
-    print(f"Q2 fit: mu={popt[0]:.1f}+/-{perr[0]:.1f}, sd={popt[1]:.1f}+/-{perr[1]:.1f}, R2={r2:.3f}")
+    
 
     fig, ax = plt.subplots(1, 2, figsize=(11, 4))
     ax[0].hist(s, bins=30, density=True, alpha=0.6, label="data")

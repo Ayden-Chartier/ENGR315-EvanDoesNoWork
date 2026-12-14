@@ -108,7 +108,7 @@ I had a lot of fun working on this project, I was really interested to see if ou
 
 ### Evan Riney
 
-*TODO: Evan writes his own reflection here.*
+I enjoyed doing this project, I really liked the topic we chose and that made it a lot more enjoyable. I think a big part of the enjoyment came from taking a real-world data set and coming to conclusions about the numbers. It was also interesting taking something that some people believe (the lottery having hot and cold numbers) and actually putting it to the test. Although, at times, it was difficult to figure out how to code some of the tests, once we got it to work it felt very rewarding. This was also the first dedicated coding class I have taken, so this project really helped to show myself how much I have learned over the semester. If I were to do this project again, I would definitely try to get started on each part earlier and try to finish it before the due date. I also think Ayden and I could have asked for help more (if we had started earlier) and that probably would have made the project more enjoyable. Overall, I felt this was a fun, interesting way to show everything I learned over the semester. It required skills I learned in class to complete and allowed for me to apply them to a topic I found enjoyable, making the project feel worthwhile. 
 
 
 ## Actions That Need to Be Completed

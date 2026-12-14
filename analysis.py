@@ -91,7 +91,13 @@ def q2_sum_distribution(era):
     perr = np.sqrt(np.diag(pcov))
     resid = dens - gauss(centers, *popt)
     r2 = 1 - (resid**2).sum() / ((dens - dens.mean()) ** 2).sum()
-    
+
+    # NEW: print the fit quality, the normality test, and the mean check
+    sw_stat, sw_p = stats.shapiro(s)
+    t_stat, t_p = stats.ttest_1samp(s, mu_th)
+    print(f"Q2 fitted normal: mean={popt[0]:.1f} +/- {perr[0]:.1f}, sd={popt[1]:.1f} +/- {perr[1]:.1f}, R2={r2:.3f}")
+    print(f"Q2 Shapiro-Wilk: W={sw_stat:.4f}, p={sw_p:.3f} | skew={stats.skew(s):.3f}, excess kurtosis={stats.kurtosis(s):.3f}")
+    print(f"Q2 one-sample t-test vs theoretical mean {mu_th}: t={t_stat:.2f}, p={t_p:.3f}")
 
     fig, ax = plt.subplots(1, 2, figsize=(11, 4))
     ax[0].hist(s, bins=30, density=True, alpha=0.6, label="data")
@@ -132,7 +138,6 @@ def q3_cycles(era, n_perm=2000, max_lag=30):
     outside = int((np.abs(r[1:]) > bound).sum())
     print(f"Q3 autocorrelation: {outside} of {max_lag} lags outside +/-{bound:.3f} "
           f"(about {0.05 * max_lag:.1f} expected by chance)")
-    print(acorr_ljungbox(s, lags=[10, 20]))
 
     f_w, pxx = signal.welch(s, fs=1.0, nperseg=128)
 
